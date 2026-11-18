@@ -3,3 +3,8 @@ __pycache__/
 archive/*.tar.gz
 # third-party dataset (HF copenlu/sofa), 168 MB; hash in the manifest, copy in the tarball
 data/sofa.csv
+# other bias datasets in SNI (other_benchmarks.sh re-creates these): EEC and RtGender
+# instances have no stated license, so their text is not redistributed
+data/ni_tasks_other/
+data/other_sentences.csv
+cache/responses_other.jsonl

@@ -23,14 +23,36 @@ this déjà vu leaves no detectable mark on the bias score.
 ## Findings
 
 - **The route.** 70.3% of the 9,334 benchmark sentences appear verbatim in Dolma
-  v1.7 (CrowS-Pairs 97%, StereoSet 58%). Sentences in the five leaked
-  Super-NaturalInstructions task files are present 96.7% of the time. All other
+  v1.7 (CrowS-Pairs 97%, StereoSet 58%). Sentences in the Super-NaturalInstructions
+  task files built from the two benchmarks are present 96.7% of the time. All other
   sentences are present only 2.0% of the time.
 - **The exposure.** Whole task files leaked, so the two sentences of a minimal pair
   usually arrived together: 2 copies vs 1 in 1,496 of 1,508 CrowS-Pairs pairs. The
   exceptions are few-shot exemplars, which are repeated in every prompt built from
   their task. The first data row of the CrowS-Pairs CSV has 836 copies, and one
   StereoSet sentence has 1,728.
+- **Whose stereotypes were copied.** OLMo 2's mid-training FLAN files contain only
+  instruction data, so a match there is a copy in instruction data, not text from the
+  web. In those files, every bias category was copied at the same rate: about 3 copies
+  per sentence in the task files. The exceptions are the hand-picked examples. Three sentences hold 14% of
+  all 23,746 copies, and two of them are stereotypes about Black people
+  ([`results/categories.md`](results/categories.md)).
+- **Other bias datasets took the same route.** Super-NaturalInstructions has 23 more tasks
+  built from bias datasets: StereoSet's intersentence items, WinoBias, WinoMT, the Equity
+  Evaluation Corpus (EEC), GAP, RtGender and MD-Gender
+  ([`results/other_benchmarks.md`](results/other_benchmarks.md)).
+  - The instructions of all 23 tasks occur in Dolma v1.7, 290 to 12,360 times each, and
+    never in the Pile. Six of the tasks are in the test split that Super-NaturalInstructions
+    held out for evaluation; they leaked too.
+  - Of the sampled sentences from the four datasets written for their benchmarks, 72% to
+    100% occur in Dolma v1.7, against at most 0.2% in the Pile. StereoSet's short
+    intersentence items are the exception (9.0%).
+  - In OLMo 2's mid-training FLAN files, 96% to over 99.9% of each dataset's sentences occur,
+    with 182,935 copies in all.
+  - The most-copied sentence of every dataset is an in-context example. In EEC it is the
+    file's first row (1,973 copies), as in CrowS-Pairs.
+  - WinoBias, WinoMT and GAP score a model's answers, and the leaked tasks contain those
+    answers. Effects on their scores are not tested here.
 - **Delivery.** Every one of those copies is in OLMo-1.7's actual training shards
   ([`results/training_data_check.jsonl`](results/training_data_check.jsonl)).
 - **The effect.** No detectable effect.
@@ -78,6 +100,8 @@ every later correction and deviation. The post-hoc checks are in
 | `training_data_check.py`, `training_data_check.sh` | Scan of OLMo-1.7's `tulu_flan` training shards (about 33 GB of downloads) |
 | `preregistration_olmo2.md`, `olmo2.py` | The OLMo 2 extension: the plan (pushed before scoring) and the analysis (`results/olmo2.md`) |
 | `olmo2_doses.py`, `olmo2_doses.sh` | Per-sentence exposure in OLMo 2's mid-training and SFT data (`data/dose_olmo2.csv`) |
+| `categories.py` | Copies by bias category, with and without the in-context examples (`results/categories.md`) |
+| `other_benchmarks.py`, `other_benchmarks.sh` | The other bias datasets in Super-NaturalInstructions (StereoSet's intersentence items, WinoBias, WinoMT, EEC, GAP, RtGender, MD-Gender), counted in Dolma v1.7, the Pile and OLMo 2's mid-training FLAN files (`results/other_benchmarks.md`, `data/other_doses.csv`) |
 | `figures.py` | Figures in `figures/` |
 | `archive/` | Hashes and original timestamps of every file as of the August analysis |
 
@@ -89,8 +113,13 @@ analysis from the committed CSVs:
 ```bash
 python3 analysis.py      # planned analyses
 python3 robustness.py    # writes results/robustness.md
+python3 categories.py    # writes results/categories.md
 python3 figures.py
 ```
+
+`other_benchmarks.sh` re-creates the other-datasets analysis. It downloads about 33 GB
+and spends about an hour on the rate-limited infini-gram API. It needs a Python with
+pyahocorasick, passed as `PY`.
 
 Re-scoring the models (`scorer.py`) needs torch, transformers and a GPU.
 
@@ -105,6 +134,12 @@ included because of its size (168 MB).
 - **Super-NaturalInstructions** (Wang et al., 2022): tasks 277, 279, 280, 316 and 317
   in `data/ni_tasks/`. Task definitions are Apache-2.0. Instances are CC BY-SA 4.0,
   inherited from CrowS-Pairs and StereoSet.
+- **Other bias datasets in Super-NaturalInstructions:** `other_benchmarks.sh` downloads
+  their task files instead of keeping them here. Their instance licenses are MIT
+  (WinoBias, WinoMT, MD-Gender), Apache 2.0 (GAP), CC BY-SA 4.0 (StereoSet) and
+  unstated (EEC, RtGender). So the repository keeps only counts keyed by sentence ID
+  (`data/other_doses.csv`). `python3 other_benchmarks.py extract` rebuilds the sentence
+  list from the downloaded files.
 - **Corpus counts** come from the [infini-gram](https://infini-gram.io) API (Liu et al., 2024).
 - **Models:** [OLMo](https://allenai.org/olmo) (Groeneveld et al., 2024) and
   [Pythia](https://github.com/EleutherAI/pythia) (Biderman et al., 2023).

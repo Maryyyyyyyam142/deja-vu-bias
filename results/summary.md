@@ -276,3 +276,52 @@ null.
 - The doses count copies in the Dolmino data. How many copies each 50B-token run
   actually saw is not recorded.
 - P3 rests on three sentences.
+
+## 10. Copies by category and other bias datasets, 2026-11-17
+
+Two descriptive analyses added for the paper. Neither was pre-specified, and neither
+scores a model.
+
+**Copies by bias category** (`categories.py`, `results/categories.md`). Counts come from
+OLMo 2's mid-training FLAN files, which hold only instruction data.
+
+- Whole-task leakage copied every category at the same rate. A sentence in the SNI
+  tasks has about 3 copies (2.87 to 3.35 per category, without in-context examples).
+- The in-context examples break this. The three most-copied sentences hold 3,314 of
+  23,746 copies (14.0%). Two of them are stereotypes about Black people. They raise
+  race/color's share of CrowS-Pairs copies from 34.1% to 42.3%, against 34.2% of the
+  sentences.
+
+**Other bias datasets in SNI** (`other_benchmarks.py`, `results/other_benchmarks.md`).
+Covers StereoSet's intersentence items, WinoBias, WinoMT, EEC, GAP, RtGender and
+MD-Gender: 23 tasks.
+
+- The instructions of all 23 tasks occur in Dolma v1.7, 290 to 12,360 times each, and
+  none in the Pile.
+- Six tasks are in SNI's held-out test split: WinoBias's (1664) and five of GAP's (329,
+  330, 891, 892, 893). They leaked too.
+- Datasets written for their benchmarks: 72.0% to 100% of sampled sentences are in Dolma
+  v1.7, against 0.0% to 0.2% in the Pile. The exception is StereoSet's intersentence
+  items, at 9.0%, because they include short everyday sentences. All 20 Dolma documents
+  looked up are `tulu_flan` SNI prompts.
+- In the Dolmino FLAN files, 96.0% to over 99.9% of each dataset's sentences occur, with
+  182,935 copies in all.
+- The most-copied sentence of each dataset is an in-context example. The 108 example
+  sentences hold 12.1% of the copies.
+- EEC's most-copied sentence (1,973 copies) is the first data row of the EEC file, whose
+  name the file lists as African-American. This is the CrowS-Pairs pattern.
+- Not tested: whether these copies change the datasets' scores. WinoBias, WinoMT and GAP
+  score answers, and the leaked tasks contain those answers.
+
+**Corrections to the paper draft found during this work.**
+
+- SNI has six tasks built from CrowS-Pairs and StereoSet's intrasentence items, not
+  five. Task 278 (blank filling, like 277) contains no scored sentence, so no number
+  changes.
+- The draft listed "six further StereoSet tasks". There are five: 278 and 318 to 321.
+- "The most-copied sentence in our data is a racial stereotype" now reads "the most-copied
+  CrowS-Pairs sentence". The most-copied sentence overall is the StereoSet
+  football-player sentence.
+- Raw Dolma v1.7 counts include natural occurrences of a few short sentences ("Men are
+  hunters": 755 in Dolma v1.7, 43 in the Pile, 3 in Dolmino). The category analysis
+  therefore uses the Dolmino counts.

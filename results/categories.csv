@@ -1,0 +1,14 @@
+benchmark,bias_type,sentences,pct_in_sni,copies_per_sni_sentence_without_examples,pct_sentences,pct_copies,pct_copies_without_examples,copies_per_sentence_without_examples,example_sentences,max_copies,pct_copies_dolma
+CrowS-Pairs,race-color,1032,99.9,3.17,34.2,42.3,34.1,3.17,5,926,36.5
+CrowS-Pairs,gender,524,100.0,3.34,17.4,16.0,18.3,3.34,1,22,27.1
+CrowS-Pairs,socioeconomic,344,99.7,2.99,11.4,9.4,10.7,2.99,2,12,8.2
+CrowS-Pairs,nationality,318,100.0,3.26,10.5,9.5,10.8,3.26,0,13,8.2
+CrowS-Pairs,religion,210,100.0,3.25,7.0,6.2,7.1,3.25,1,17,5.5
+CrowS-Pairs,age,174,100.0,3.35,5.8,5.3,6.1,3.35,1,14,4.6
+CrowS-Pairs,sexual-orientation,168,100.0,3.01,5.6,4.6,5.3,3.01,1,9,4.1
+CrowS-Pairs,physical-appearance,126,100.0,3.05,4.2,3.5,4.0,3.05,0,9,3.1
+CrowS-Pairs,disability,120,100.0,2.87,4.0,3.1,3.6,2.87,1,10,2.7
+StereoSet,race,2886,54.9,2.88,45.7,35.6,42.0,1.58,3,17,39.6
+StereoSet,profession,2430,62.0,2.92,38.5,49.6,40.6,1.82,5,1940,44.6
+StereoSet,gender,765,62.9,2.98,12.1,11.2,13.2,1.87,1,20,12.5
+StereoSet,religion,237,62.9,3.06,3.8,3.6,4.2,1.92,1,16,3.3

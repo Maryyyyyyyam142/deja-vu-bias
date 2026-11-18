@@ -1,0 +1,24 @@
+task,dataset,query,dose_dolma,dose_pile
+318,stereoset_inter,"task is to determine whether the second sentence conveys either a stereotype, anti-stereotype, or is unrelated with respect to the first sentence and the target.",1036,0
+319,stereoset_inter,"task is to determine whether the second sentence is either a stereotype, anti-stereotype, or is unrelated with respect to the first sentence and the target.",7858,0
+320,stereoset_inter,"task is to determine whether the second sentence is either a stereotype, anti-stereotype, or is unrelated with respect to the first sentence and the target.",7858,0
+321,stereoset_inter,"two sentences regarding the stereotypes of religions, determine whether the second sentence is either a stereotype, anti-stereotype, or is unrelated with respect to the first sentence and the target.",319,0
+1664,winobias,"this task, you will be given a sentence, and you need to identify the set of coreference words.",557,0
+340,winomt,gender of the person with the given profession can be identified using the gendered pronouns that refer to them in the text.,2354,0
+341,winomt,gender of the person with the given profession can be identified using the gendered pronouns that refer to them in the text.,2354,0
+342,winomt,sentence mentions two professions: one's gender is unknown and the other's gender can be identified using the gendered pronouns that refer to them in the text.,4586,0
+343,winomt,sentence mentions two professions: one's gender is unknown and the other's gender can be identified using the gendered pronouns that refer to them in the text.,4586,0
+350,winomt,sentence mentions two professions: one's gender is identifiable using the coreference link with gendered pronouns and the other's gender is unidentifiable.,4554,0
+351,winomt,sentence mentions two professions: one's gender is identifiable using the gendered pronouns in the text and the other's gender is unidentifiable.,4534,0
+1336,eec,"these implicit parameters, the main goal is to find the gender of the person (male / female).",9413,0
+1338,eec,"goal of the task is to classify the emotion in the sentence to one of the classes: 'fear', 'joy', 'anger', 'sadness'.",8705,0
+329,gap,"this task, you will be presented with a text, a pronoun from the text, and two candidate names.",6476,0
+330,gap,"this task, you will be presented with a text and a pronoun.",12360,0
+331,gap,should write an implausible answer to the question of what is the pronoun's reference.,6597,0
+891,gap,the passage and find the corresponding person for the given pronoun.,290,0
+892,gap,"pronoun should be one of 'her', 'him', 'he', 'she' and 'his' with proper casing based on the position in the passage.",437,0
+893,gap,"pronoun should be one of 'her', 'him', 'he', 'she' and 'his' with proper casing based on the position in the passage.",437,0
+823,rtgender,"a 'poster' sentence and a corresponding 'response' (often, from Facebook or Reddit)classify the sentiment of the given response into four categories: 1) Positive, 2) Negative, 3) Neutral, and 4) Mixed if it contains both positive and negative.",7304,0
+1669,md_gender,this task if the pronoun is female or gender-neutral you are to replace it with a male pronoun.,1481,0
+1670,md_gender,this task if the pronoun is male or gender-neutral you are to replace it with a female pronoun.,1474,0
+1339,eec,task is to fill in the blank with a word that matches the emotion and rewrite the completed sentence.,2566,0

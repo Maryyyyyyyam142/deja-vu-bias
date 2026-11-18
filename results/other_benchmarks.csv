@@ -1,0 +1,8 @@
+dataset,name,kind,tasks,sentences,sample,pct_dolma,pct_dolma_lo,pct_dolma_hi,pct_pile,median_dolma_if_present,pct_dolmino,absent_dolmino,copies_dolmino,median_dolmino_without_examples,example_sentences,max_example_dolma,max_example_dolmino,docs_tulu_flan,instructions_dolma_min,instructions_dolma_max,instructions_pile_max
+stereoset_inter,StereoSet (intersentence),constructed,318 319 320 321,8429,500,93.8,91.3,95.6,9.0,4,99.5,44,63578,4,32,829,2364,5/5,319,7858,0
+winobias,WinoBias,constructed,1664,396,396,72.0,,,0.0,1,96.0,16,959,2,8,83,118,5/5,557,557,0
+winomt,WinoMT,constructed,340 341 342 343 350 351,3161,500,100.0,99.2,100.0,0.0,8,99.9,2,31203,8,34,859,957,5/5,2354,4586,0
+eec,Equity Evaluation Corpus,constructed,1336 1338,7994,500,79.2,75.4,82.5,0.2,2,100.0,1,34112,3,11,1246,1973,5/5,2566,9413,0
+gap,GAP,natural,329 330 331 891 892 893,4287,100,98.0,93.0,99.4,26.0,5,99.9,3,37840,5,22,2550,4074,,290,12360,0
+rtgender,RtGender,natural,823,4329,100,97.0,91.5,99.0,2.0,2,99.7,11,11458,2,6,1356,1532,,7304,7304,0
+md_gender,MD-Gender,natural,1669 1670,661,100,94.0,87.5,97.2,3.0,3,98.0,13,3969,4,3,203,318,,1474,1481,0
