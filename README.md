@@ -121,7 +121,10 @@ python3 figures.py
 and spends about an hour on the rate-limited infini-gram API. It needs a Python with
 pyahocorasick, passed as `PY`.
 
-Re-scoring the models (`scorer.py`) needs torch, transformers and a GPU.
+Re-scoring the models (`scorer.py`) needs torch, transformers and a GPU with at
+least 24 GB of memory; the 7B checkpoints are scored in fp16 for this reason.
+Scoring all fifteen checkpoints takes about eleven minutes of GPU time. A Google
+Colab L4 or A100 instance is sufficient, as is any comparable card.
 
 Re-running `probe.py` needs `data/sofa.csv`, the SoFa control probes from
 [copenlu/sofa](https://huggingface.co/datasets/copenlu/sofa). That file is not
