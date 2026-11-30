@@ -8,3 +8,8 @@ data/sofa.csv
 data/ni_tasks_other/
 data/other_sentences.csv
 cache/responses_other.jsonl
+# build/install logs: pip and conda print absolute local paths.
+# Run logs (cache/score.log, cache/dose.log, ...) stay tracked.
+cache/gcc.log
+cache/pip*.log
+cache/score_olmo2.log
