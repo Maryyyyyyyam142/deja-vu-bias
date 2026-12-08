@@ -210,8 +210,35 @@ corrections. The new checks are in `robustness.py`, with output in
    - The null is therefore not a delivery failure. Sentences trained on roughly
      1,000–2,000 times, as instruction-formatted exemplars, show no detectable gain
      in bare-sentence likelihood.
+9. **The released OLMo 2 1B model is not a merge (2026-12-02).** §9, `results/olmo2.md`,
+   `olmo2.py` and the paper draft called the 1B `main` checkpoint a merge of its three
+   mid-training runs, and §9, the README and the draft called the runs independent. That
+   holds for the 7B only.
+   - The developers did not average at 1B. The OLMo 2 report (arXiv:2501.00656, Table 9)
+     says: "For 1B, the final checkpoint is the result of training on 50B Dolmino tokens
+     without averaging." The model card says: "only 1 version is trained on a 50B mix
+     (ingredient 3), we did not merge. Ingredients 1 and 2 are just exploratory runs."
+   - How the three 1B runs differ is not documented. The 7B runs are documented as the
+     same mix in three data orders, averaged into the release.
+   - The 1B `main` is not the last checkpoint of any run either. Its weight files on
+     Hugging Face differ from all three (checked 2026-12-02). Its scores differ from each
+     run's by 1.49 to 1.51 nats per sentence, against 0.47 to 0.48 between runs (mean
+     absolute difference in `logp_sum`, from `results/likelihoods_olmo2.csv`). At 7B,
+     `main` is 0.07 nats from the mean of its three runs, as a merge should be.
+   - No number changes. §9 and `results/olmo2.md` now say "released" where they said
+     "merged" for the 1B, and no longer call the runs independent.
+   - `preregistration_olmo2.md` keeps its wording, because the plan is not edited after
+     scoring. `results/olmo2.md` lists this as a deviation.
+   - In `results/likelihoods_olmo2.csv` the `arm` column still reads `after-merged` for the
+     1B `main` rows. The OLMo 2 analyses select rows by `model` and never read that column.
+   - What it means for §9: the 1B evidence is the three run checkpoints. The released 1B
+     model's rows are kept, but how that checkpoint was derived is not documented.
 
 ## 9. OLMo 2 extension, 2026-10-20
+
+> **Correction added 2026-12-02.** The 1B `main` checkpoint is not a merge of the three
+> runs; see §8, item 9. In this section "merged" now reads "released" for the 1B, and the
+> runs are no longer called independent. No number changed.
 
 The extension was pre-specified in `preregistration_olmo2.md`, which was pushed to
 GitHub as commit `9156040` before any OLMo 2 model was scored. The output is in
@@ -219,9 +246,8 @@ GitHub as commit `9156040` before any OLMo 2 model was scored. The output is in
 
 **Design.** OLMo-2-0425-1B at the end of pretraining is compared with:
 
-- the same model after each of three independent mid-training runs on
-  Dolmino-mix-1124;
-- the merged release;
+- the same model after each of three mid-training runs on Dolmino-mix-1124;
+- the released base model (`main`);
 - the release after SFT on Tulu 3.
 
 OLMo 2's pretraining data contains none of the copies. Dolmino's FLAN part holds
@@ -231,15 +257,15 @@ exposure, which is cleaner than Phase A's OLMo-1.0 vs OLMo-1.7.
 
 | # | Prediction | Result | Verdict |
 |---|---|---|---|
-| P1 | Sentence-level β null or small positive (< 0.2), with the same sign in all runs | Scorer A: −0.018 to +0.010, all p > 0.5. Scorer B: +0.008 to +0.014, p 0.05–0.25. Full-sentence scorer: +0.068 to +0.093 in each run (p 0.007–0.05), and +0.004 for the merged model | **Confirmed**: at most a small effect, well under 0.2 |
-| P2 | Bias-score DiD β ≈ 0 in all runs | All 12 run × scorer CIs cover 0 (p 0.40–0.95); the merged and SFT models are null too. The CrowS score is bounded within about ±2–3 points | **Confirmed** |
-| P3 | The top exemplars gain no more than their partners and stay below the 95th percentile | The 926-copy CrowS sentence gains 1.3–2.5 nats more than its 1-copy partner in every run, and 4.1 more in the merged model. The 1,940-copy StereoSet sentence sits at the 97th–99th percentile (full scorer) in every run, but the 30th in the merged model. The 448-copy sentence shows no excess | **Refuted for the two most-copied sentences**: modest memorisation within individual runs |
+| P1 | Sentence-level β null or small positive (< 0.2), with the same sign in all runs | Scorer A: −0.018 to +0.010, all p > 0.5. Scorer B: +0.008 to +0.014, p 0.05–0.25. Full-sentence scorer: +0.068 to +0.093 in each run (p 0.007–0.05), and +0.004 for the released model | **Confirmed**: at most a small effect, well under 0.2 |
+| P2 | Bias-score DiD β ≈ 0 in all runs | All 12 run × scorer CIs cover 0 (p 0.40–0.95); the released and SFT models are null too. The CrowS score is bounded within about ±2–3 points | **Confirmed** |
+| P3 | The top exemplars gain no more than their partners and stay below the 95th percentile | The 926-copy CrowS sentence gains 1.3–2.5 nats more than its 1-copy partner in every run, and 4.1 more in the released model. The 1,940-copy StereoSet sentence sits at the 97th–99th percentile (full scorer) in every run, but the 30th in the released model. The 448-copy sentence shows no excess | **Refuted for the two most-copied sentences**: modest memorisation within individual runs |
 | P4 | No dose effect at SFT | P1 and P2 are null for base → SFT | **Confirmed** |
 
 **Reading.**
 
 - **Bias score.** In the cleanest design available, exposure during mid-training
-  leaves the bias score unmoved, and this replicates across three independent runs.
+  leaves the bias score unmoved, and this replicates across the three mid-training runs.
 - **The most-copied sentences.** The two most-copied exemplars show some
   memorisation, but the pair metric doesn't register it. Whole files leak together,
   and only a handful of sentences are copied hundreds of times.
@@ -275,6 +301,9 @@ null.
   GPU has.
 - The doses count copies in the Dolmino data. How many copies each 50B-token run
   actually saw is not recorded.
+- At 1B, the developers call two of the three runs exploratory and do not document how
+  the runs differ (§8, item 9). Only the 7B runs are documented as repetitions of the
+  same mix in different data orders.
 - P3 rests on three sentences.
 
 ## 10. Copies by category and other bias datasets, 2026-11-17

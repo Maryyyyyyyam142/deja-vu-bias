@@ -64,8 +64,11 @@ detectable mark on the bias score.
   - Even sentences trained on roughly 1,000–2,000 times gained no more likelihood
     than their 1-copy partners or than typical benchmark sentences.
 - **A cleaner test.** In OLMo 2, the copies enter only during mid-training. So the
-  same model can be compared before and after exposure, in three independent
-  mid-training runs, at both 1B and 7B.
+  same model can be compared before and after exposure, in three mid-training runs,
+  at both 1B and 7B.
+  - At 7B the three runs differ in data order, and the released model is their average.
+    At 1B the developers did not merge, and they call two of the runs exploratory
+    ([`results/summary.md`](results/summary.md), §8, item 9).
   - The bias score again does not move.
   - The exposure is learned: at 7B, likelihood rises with the number of copies, and
     the most-copied sentences are memorised in every run.

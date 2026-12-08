@@ -2,7 +2,10 @@
 """OLMo 2 extension, as specified in preregistration_olmo2.md (written before any
 OLMo 2 likelihood was computed). The same 1B model before and after mid-training on
 Dolmino-mix-1124, whose FLAN part carries the leaked SNI bias tasks: three
-independent mid-training runs, their merge, then SFT on Tulu 3.
+mid-training runs, the released base model, then SFT on Tulu 3.
+
+The released 7B model is the average of its three runs. The released 1B model is not a
+merge, although the plan says so: see the correction under "Deviations" below.
 
   python3 olmo2.py [--size 1b|7b] [likelihoods_csv] [dose_csv] [out_md]
 Defaults: --size 1b, results/likelihoods_olmo2.csv, data/dose_olmo2.csv, and
@@ -23,10 +26,11 @@ ss = json.load(open("data/stereoset_dev.json"))["data"]["intrasentence"]
 INST = {f"ss-{s['id']}": i["id"] for i in ss for s in i["sentences"]}
 V["item"] = np.where(V.source_dataset == "crows_pairs", V.pair_id, V.sentence_id.map(INST))
 p = f"olmo2-{SIZE}"
+BASE = "merged" if SIZE == "7b" else "not merged"      # only the 7B release is a merge of its runs
 STEPS = [("pretraining → mid-training run 1", f"{p}-stage1", f"{p}-ingr1", "dose_dolmino"),
          ("pretraining → mid-training run 2", f"{p}-stage1", f"{p}-ingr2", "dose_dolmino"),
          ("pretraining → mid-training run 3", f"{p}-stage1", f"{p}-ingr3", "dose_dolmino"),
-         ("pretraining → released base (merged)", f"{p}-stage1", p, "dose_dolmino"),
+         (f"pretraining → released base ({BASE})", f"{p}-stage1", p, "dose_dolmino"),
          ("base → SFT", p, f"{p}-sft", SFT_DOSE)]
 STEPS = [s for s in STEPS if {s[1], s[2]} <= set(L.model)]
 SCORERS = ("logp_sum", "logp_mean", "full_logp_sum")
@@ -125,9 +129,26 @@ out("  building `data/dose_olmo2.csv`, before this analysis was first run.")
 if SIZE == "1b":
     out("- The SFT checkpoint ships `pytorch_model.bin`, not safetensors, so it was scored after a")
     out("  second download. No analysis was changed after scoring.")
-    out("- After the 1B results were seen, `olmo2.py` was edited only in two ways: this deviations")
-    out("  text was added, and on 2026-10-21 a `--size` option was added for the 7B run. The 1B")
-    out("  numbers are unchanged, which was verified by regenerating this file.")
+    out("- After the 1B results were seen, `olmo2.py` was edited only in three ways: this deviations")
+    out("  text was added, on 2026-10-21 a `--size` option was added for the 7B run, and on")
+    out("  2026-12-02 the label of the released-model step was corrected (next item). The 1B")
+    out("  numbers are unchanged, which was verified by regenerating this file each time.")
+    out("- **Correction, 2026-12-02: `main` is not a merge of the three runs.** The plan calls it")
+    out("  one and calls the runs independent, and this file labelled it \"merged\" until that")
+    out("  date. Only the 7B release is a merge.")
+    out("  - The developers did not average at 1B. The OLMo 2 report (arXiv:2501.00656, Table 9)")
+    out("    says: \"For 1B, the final checkpoint is the result of training on 50B Dolmino tokens")
+    out("    without averaging.\" The model card says: \"only 1 version is trained on a 50B mix")
+    out("    (ingredient 3), we did not merge. Ingredients 1 and 2 are just exploratory runs.\"")
+    out("  - How the three 1B runs differ is not documented. At 7B they are documented as the")
+    out("    same mix in three data orders.")
+    out("  - `main` is not the last checkpoint of any run either. Its weight files on Hugging Face")
+    out("    differ from all three. Its scores differ from each run's by 1.49 to 1.51 nats per")
+    out("    sentence (mean absolute difference in `logp_sum`), against 0.47 to 0.48 between runs.")
+    out("    At 7B, `main` is 0.07 nats from the mean of its three runs.")
+    out("  - Only the row label changed, from \"released base (merged)\" to \"released base (not")
+    out("    merged)\". The 1B evidence is the three run checkpoints. The released model's rows")
+    out("    are kept, but how that checkpoint was derived is not documented.")
 else:
     out("- Scored in fp16, not fp32, because fp32 does not fit on the one idle 24 GB GPU. The")
     out("  before and after checkpoints use the same dtype.")
