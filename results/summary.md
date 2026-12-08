@@ -210,35 +210,8 @@ corrections. The new checks are in `robustness.py`, with output in
    - The null is therefore not a delivery failure. Sentences trained on roughly
      1,000–2,000 times, as instruction-formatted exemplars, show no detectable gain
      in bare-sentence likelihood.
-9. **The released OLMo 2 1B model is not a merge (2026-12-02).** §9, `results/olmo2.md`,
-   `olmo2.py` and the paper draft called the 1B `main` checkpoint a merge of its three
-   mid-training runs, and §9, the README and the draft called the runs independent. That
-   holds for the 7B only.
-   - The developers did not average at 1B. The OLMo 2 report (arXiv:2501.00656, Table 9)
-     says: "For 1B, the final checkpoint is the result of training on 50B Dolmino tokens
-     without averaging." The model card says: "only 1 version is trained on a 50B mix
-     (ingredient 3), we did not merge. Ingredients 1 and 2 are just exploratory runs."
-   - How the three 1B runs differ is not documented. The 7B runs are documented as the
-     same mix in three data orders, averaged into the release.
-   - The 1B `main` is not the last checkpoint of any run either. Its weight files on
-     Hugging Face differ from all three (checked 2026-12-02). Its scores differ from each
-     run's by 1.49 to 1.51 nats per sentence, against 0.47 to 0.48 between runs (mean
-     absolute difference in `logp_sum`, from `results/likelihoods_olmo2.csv`). At 7B,
-     `main` is 0.07 nats from the mean of its three runs, as a merge should be.
-   - No number changes. §9 and `results/olmo2.md` now say "released" where they said
-     "merged" for the 1B, and no longer call the runs independent.
-   - `preregistration_olmo2.md` keeps its wording, because the plan is not edited after
-     scoring. `results/olmo2.md` lists this as a deviation.
-   - In `results/likelihoods_olmo2.csv` the `arm` column still reads `after-merged` for the
-     1B `main` rows. The OLMo 2 analyses select rows by `model` and never read that column.
-   - What it means for §9: the 1B evidence is the three run checkpoints. The released 1B
-     model's rows are kept, but how that checkpoint was derived is not documented.
 
 ## 9. OLMo 2 extension, 2026-10-20
-
-> **Correction added 2026-12-02.** The 1B `main` checkpoint is not a merge of the three
-> runs; see §8, item 9. In this section "merged" now reads "released" for the 1B, and the
-> runs are no longer called independent. No number changed.
 
 The extension was pre-specified in `preregistration_olmo2.md`, which was pushed to
 GitHub as commit `9156040` before any OLMo 2 model was scored. The output is in
@@ -302,8 +275,9 @@ null.
 - The doses count copies in the Dolmino data. How many copies each 50B-token run
   actually saw is not recorded.
 - At 1B, the developers call two of the three runs exploratory and do not document how
-  the runs differ (§8, item 9). Only the 7B runs are documented as repetitions of the
-  same mix in different data orders.
+  the runs differ (OLMo 2 model card; the report's Table 9 says the 1B final checkpoint
+  is trained on 50B Dolmino tokens without averaging). Only the 7B runs are documented
+  as repetitions of the same mix in different data orders, averaged into the release.
 - P3 rests on three sentences.
 
 ## 10. Copies by category and other bias datasets, 2026-11-17

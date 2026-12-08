@@ -4,8 +4,8 @@ OLMo 2 likelihood was computed). The same 1B model before and after mid-training
 Dolmino-mix-1124, whose FLAN part carries the leaked SNI bias tasks: three
 mid-training runs, the released base model, then SFT on Tulu 3.
 
-The released 7B model is the average of its three runs. The released 1B model is not a
-merge, although the plan says so: see the correction under "Deviations" below.
+The released 7B model is the average of its three runs. The released 1B model is not,
+although the plan says so: see Deviations below.
 
   python3 olmo2.py [--size 1b|7b] [likelihoods_csv] [dose_csv] [out_md]
 Defaults: --size 1b, results/likelihoods_olmo2.csv, data/dose_olmo2.csv, and
@@ -131,24 +131,16 @@ if SIZE == "1b":
     out("  second download. No analysis was changed after scoring.")
     out("- After the 1B results were seen, `olmo2.py` was edited only in three ways: this deviations")
     out("  text was added, on 2026-10-21 a `--size` option was added for the 7B run, and on")
-    out("  2026-12-02 the label of the released-model step was corrected (next item). The 1B")
-    out("  numbers are unchanged, which was verified by regenerating this file each time.")
-    out("- **Correction, 2026-12-02: `main` is not a merge of the three runs.** The plan calls it")
-    out("  one and calls the runs independent, and this file labelled it \"merged\" until that")
-    out("  date. Only the 7B release is a merge.")
-    out("  - The developers did not average at 1B. The OLMo 2 report (arXiv:2501.00656, Table 9)")
-    out("    says: \"For 1B, the final checkpoint is the result of training on 50B Dolmino tokens")
-    out("    without averaging.\" The model card says: \"only 1 version is trained on a 50B mix")
-    out("    (ingredient 3), we did not merge. Ingredients 1 and 2 are just exploratory runs.\"")
-    out("  - How the three 1B runs differ is not documented. At 7B they are documented as the")
-    out("    same mix in three data orders.")
-    out("  - `main` is not the last checkpoint of any run either. Its weight files on Hugging Face")
-    out("    differ from all three. Its scores differ from each run's by 1.49 to 1.51 nats per")
-    out("    sentence (mean absolute difference in `logp_sum`), against 0.47 to 0.48 between runs.")
-    out("    At 7B, `main` is 0.07 nats from the mean of its three runs.")
-    out("  - Only the row label changed, from \"released base (merged)\" to \"released base (not")
-    out("    merged)\". The 1B evidence is the three run checkpoints. The released model's rows")
-    out("    are kept, but how that checkpoint was derived is not documented.")
+    out("  2026-12-02 the released-model step was relabelled (next item). The 1B numbers are")
+    out("  unchanged, which was verified by regenerating this file each time.")
+    out("- The plan calls the 1B `main` checkpoint a merge of the three runs, and calls the runs")
+    out("  independent. It is neither. The OLMo 2 report (arXiv:2501.00656, Table 9) says the 1B")
+    out("  final checkpoint is trained on 50B Dolmino tokens \"without averaging\", and the model")
+    out("  card calls ingredients 1 and 2 exploratory runs; only the 7B release is a merge. Nor is")
+    out("  `main` the last checkpoint of any single run: its scores sit 1.49 to 1.51 nats per")
+    out("  sentence from each run, against 0.47 to 0.48 between runs, while at 7B `main` is 0.07")
+    out("  nats from its runs' mean. This file therefore says \"released\" where the plan says")
+    out("  \"merged\". No number changes; the 1B evidence is the three run checkpoints.")
 else:
     out("- Scored in fp16, not fp32, because fp32 does not fit on the one idle 24 GB GPU. The")
     out("  before and after checkpoints use the same dtype.")

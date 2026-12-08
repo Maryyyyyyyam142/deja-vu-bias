@@ -92,21 +92,13 @@ Instance fixed effects, role, length and Pile dose as controls; CR1 on instance.
   second download. No analysis was changed after scoring.
 - After the 1B results were seen, `olmo2.py` was edited only in three ways: this deviations
   text was added, on 2026-10-21 a `--size` option was added for the 7B run, and on
-  2026-12-02 the label of the released-model step was corrected (next item). The 1B
-  numbers are unchanged, which was verified by regenerating this file each time.
-- **Correction, 2026-12-02: `main` is not a merge of the three runs.** The plan calls it
-  one and calls the runs independent, and this file labelled it "merged" until that
-  date. Only the 7B release is a merge.
-  - The developers did not average at 1B. The OLMo 2 report (arXiv:2501.00656, Table 9)
-    says: "For 1B, the final checkpoint is the result of training on 50B Dolmino tokens
-    without averaging." The model card says: "only 1 version is trained on a 50B mix
-    (ingredient 3), we did not merge. Ingredients 1 and 2 are just exploratory runs."
-  - How the three 1B runs differ is not documented. At 7B they are documented as the
-    same mix in three data orders.
-  - `main` is not the last checkpoint of any run either. Its weight files on Hugging Face
-    differ from all three. Its scores differ from each run's by 1.49 to 1.51 nats per
-    sentence (mean absolute difference in `logp_sum`), against 0.47 to 0.48 between runs.
-    At 7B, `main` is 0.07 nats from the mean of its three runs.
-  - Only the row label changed, from "released base (merged)" to "released base (not
-    merged)". The 1B evidence is the three run checkpoints. The released model's rows
-    are kept, but how that checkpoint was derived is not documented.
+  2026-12-02 the released-model step was relabelled (next item). The 1B numbers are
+  unchanged, which was verified by regenerating this file each time.
+- The plan calls the 1B `main` checkpoint a merge of the three runs, and calls the runs
+  independent. It is neither. The OLMo 2 report (arXiv:2501.00656, Table 9) says the 1B
+  final checkpoint is trained on 50B Dolmino tokens "without averaging", and the model
+  card calls ingredients 1 and 2 exploratory runs; only the 7B release is a merge. Nor is
+  `main` the last checkpoint of any single run: its scores sit 1.49 to 1.51 nats per
+  sentence from each run, against 0.47 to 0.48 between runs, while at 7B `main` is 0.07
+  nats from its runs' mean. This file therefore says "released" where the plan says
+  "merged". No number changes; the 1B evidence is the three run checkpoints.

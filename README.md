@@ -67,8 +67,7 @@ detectable mark on the bias score.
   same model can be compared before and after exposure, in three mid-training runs,
   at both 1B and 7B.
   - At 7B the three runs differ in data order, and the released model is their average.
-    At 1B the developers did not merge, and they call two of the runs exploratory
-    ([`results/summary.md`](results/summary.md), §8, item 9).
+    At 1B the developers did not merge, and they call two of the runs exploratory.
   - The bias score again does not move.
   - The exposure is learned: at 7B, likelihood rises with the number of copies, and
     the most-copied sentences are memorised in every run.

@@ -28,9 +28,9 @@ MODELS = {
     # OLMo 2 1B (added 2026-10-20): the same model at the end of pretraining (no
     # leaked copies), after each of its three mid-training runs on Dolmino-mix-1124
     # (whose FLAN part carries them), as released, and after SFT. Extra fields: revision, dtype.
-    # The 1B release is NOT a merge of its runs; only the 7B is (results/summary.md, section 8,
-    # item 9). Its arm label stays "after-merged" because results/likelihoods_olmo2.csv already
-    # carries it, and the OLMo 2 analyses select rows by model and never read the arm column.
+    # The 1B release is NOT a merge of its runs; only the 7B is. Its arm label stays
+    # "after-merged" because results/likelihoods_olmo2.csv already carries it, and the
+    # OLMo 2 analyses select rows by model and never read the arm column.
     "olmo2-1b-stage1": ("allenai/OLMo-2-0425-1B", "olmo-mix-1124", "before",
                         "stage1-step1907359-tokens4001B", "float32"),
     "olmo2-1b-ingr1":  ("allenai/OLMo-2-0425-1B", "dolmino-mix-1124", "after",
