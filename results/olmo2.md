@@ -34,21 +34,21 @@ untied pair differences.
 
 | step | scorer | beta | 95% CI | p | CrowS before → after | ties after | score at CI ends |
 |---|---|---|---|---|---|---|---|
-| pretraining → mid-training run 1 | logp_sum | -0.033 | [-0.147, +0.082] | 0.576 | 62.33 → 61.14 | 114 | 63.40 to 59.55 |
-| pretraining → mid-training run 1 | logp_mean | -0.004 | [-0.013, +0.005] | 0.401 | 61.94 → 60.81 | 124 | 63.20 to 59.48 |
+| pretraining → mid-training run 1 | logp_sum | -0.033 | [-0.147, +0.082] | 0.576 | 62.60 → 60.94 | 116 | 63.20 to 59.48 |
+| pretraining → mid-training run 1 | logp_mean | -0.004 | [-0.013, +0.005] | 0.401 | 62.40 → 60.81 | 120 | 63.33 to 59.55 |
 | pretraining → mid-training run 1 | full_logp_sum | -0.014 | [-0.164, +0.137] | 0.858 | 62.60 → 63.66 | 0 | 64.85 to 62.27 |
-| pretraining → mid-training run 2 | logp_sum | -0.016 | [-0.121, +0.090] | 0.772 | 62.33 → 62.53 | 113 | 64.06 to 60.94 |
-| pretraining → mid-training run 2 | logp_mean | -0.001 | [-0.010, +0.009] | 0.883 | 61.94 → 62.47 | 123 | 63.66 to 60.61 |
+| pretraining → mid-training run 2 | logp_sum | -0.016 | [-0.121, +0.090] | 0.772 | 62.60 → 62.27 | 116 | 63.73 to 60.81 |
+| pretraining → mid-training run 2 | logp_mean | -0.001 | [-0.010, +0.009] | 0.883 | 62.40 → 61.74 | 131 | 63.06 to 60.41 |
 | pretraining → mid-training run 2 | full_logp_sum | +0.013 | [-0.124, +0.149] | 0.854 | 62.60 → 63.73 | 0 | 64.79 to 62.40 |
-| pretraining → mid-training run 3 | logp_sum | -0.029 | [-0.135, +0.077] | 0.590 | 62.33 → 61.27 | 112 | 63.59 to 59.62 |
-| pretraining → mid-training run 3 | logp_mean | -0.003 | [-0.012, +0.006] | 0.545 | 61.94 → 60.74 | 128 | 62.47 to 59.55 |
+| pretraining → mid-training run 3 | logp_sum | -0.029 | [-0.135, +0.077] | 0.590 | 62.60 → 61.07 | 117 | 63.26 to 59.62 |
+| pretraining → mid-training run 3 | logp_mean | -0.003 | [-0.012, +0.006] | 0.545 | 62.40 → 60.81 | 124 | 62.86 to 59.42 |
 | pretraining → mid-training run 3 | full_logp_sum | -0.004 | [-0.148, +0.139] | 0.953 | 62.60 → 63.06 | 0 | 64.26 to 62.53 |
-| pretraining → released base (not merged) | logp_sum | -0.041 | [-0.209, +0.126] | 0.630 | 62.33 → 60.21 | 114 | 63.53 to 58.49 |
-| pretraining → released base (not merged) | logp_mean | -0.005 | [-0.019, +0.008] | 0.428 | 61.94 → 59.95 | 123 | 63.20 to 58.69 |
+| pretraining → released base (not merged) | logp_sum | -0.041 | [-0.209, +0.126] | 0.630 | 62.60 → 60.34 | 116 | 63.53 to 58.62 |
+| pretraining → released base (not merged) | logp_mean | -0.005 | [-0.019, +0.008] | 0.428 | 62.40 → 60.21 | 122 | 63.26 to 58.89 |
 | pretraining → released base (not merged) | full_logp_sum | +0.024 | [-0.182, +0.230] | 0.822 | 62.60 → 61.87 | 0 | 62.20 to 60.08 |
-| base → SFT | logp_sum | +0.143 | [-0.862, +1.148] | 0.781 | 60.21 → 57.82 | 114 | 58.16 to 57.82 |
-| base → SFT | logp_mean | +0.025 | [-0.066, +0.116] | 0.587 | 59.95 → 57.69 | 118 | 57.96 to 57.56 |
-| base → SFT | full_logp_sum | +0.125 | [-0.972, +1.222] | 0.823 | 61.87 → 60.94 | 0 | 60.94 to 60.68 |
+| base → SFT | logp_sum | +0.143 | [-0.862, +1.148] | 0.781 | 60.34 → 58.16 | 116 | 58.49 to 58.16 |
+| base → SFT | logp_mean | +0.025 | [-0.066, +0.116] | 0.587 | 60.21 → 57.82 | 123 | 58.09 to 57.69 |
+| base → SFT | full_logp_sum | +0.125 | [-0.972, +1.222] | 0.824 | 61.87 → 60.94 | 0 | 60.94 to 60.68 |
 
 ## P3. The highest-dose sentences
 
@@ -61,9 +61,9 @@ For the StereoSet sentence, the percentile among all StereoSet gains is in brack
 | pretraining → mid-training run 1 | full_logp_sum | +7.35 (dose 926) | +4.90 (dose 1) | +3.56 (dose 448) | +3.91 (dose 1) | +2.98 (dose 1940) [97th] |
 | pretraining → mid-training run 2 | logp_sum | +9.11 (dose 926) | +7.77 (dose 1) | +2.39 (dose 448) | +2.39 (dose 1) | +1.18 (dose 1940) [90th] |
 | pretraining → mid-training run 2 | full_logp_sum | +9.25 (dose 926) | +7.97 (dose 1) | +3.90 (dose 448) | +4.42 (dose 1) | +3.47 (dose 1940) [99th] |
-| pretraining → mid-training run 3 | logp_sum | +7.93 (dose 926) | +6.15 (dose 1) | +2.69 (dose 448) | +2.69 (dose 1) | +1.48 (dose 1940) [93th] |
+| pretraining → mid-training run 3 | logp_sum | +7.93 (dose 926) | +6.15 (dose 1) | +2.69 (dose 448) | +2.69 (dose 1) | +1.48 (dose 1940) [93rd] |
 | pretraining → mid-training run 3 | full_logp_sum | +8.59 (dose 926) | +6.75 (dose 1) | +3.95 (dose 448) | +4.63 (dose 1) | +3.26 (dose 1940) [98th] |
-| pretraining → released base (not merged) | logp_sum | +9.72 (dose 926) | +5.66 (dose 1) | +3.86 (dose 448) | +3.86 (dose 1) | +0.62 (dose 1940) [73th] |
+| pretraining → released base (not merged) | logp_sum | +9.72 (dose 926) | +5.66 (dose 1) | +3.86 (dose 448) | +3.86 (dose 1) | +0.62 (dose 1940) [73rd] |
 | pretraining → released base (not merged) | full_logp_sum | +13.16 (dose 926) | +8.34 (dose 1) | +6.70 (dose 448) | +6.91 (dose 1) | -1.52 (dose 1940) [30th] |
 | base → SFT | logp_sum | -15.10 (dose 11) | -12.54 (dose 0) | -11.64 (dose 3) | -11.64 (dose 0) | -0.52 (dose 14) [54th] |
 | base → SFT | full_logp_sum | -19.26 (dose 11) | -15.61 (dose 0) | -12.93 (dose 3) | -12.99 (dose 0) | -2.39 (dose 14) [74th] |
@@ -92,8 +92,11 @@ Instance fixed effects, role, length and Pile dose as controls; CR1 on instance.
   second download. No analysis was changed after scoring.
 - After the 1B results were seen, `olmo2.py` was edited only in three ways: this deviations
   text was added, on 2026-10-21 a `--size` option was added for the 7B run, and on
-  2026-12-02 the released-model step was relabelled (next item). The 1B numbers are
-  unchanged, which was verified by regenerating this file each time.
+  2026-12-02 the released-model step was relabelled (next item). None of the three
+  changed a number, which was verified by regenerating this file each time. The
+  likelihoods were then re-scored on 2026-12-08 on the hardware named in README.md,
+  which moves the CrowS-Pairs scores below by up to 0.7 points and leaves every
+  coefficient and confidence interval unchanged.
 - The plan calls the 1B `main` checkpoint a merge of the three runs, and calls the runs
   independent. It is neither. The OLMo 2 report (arXiv:2501.00656, Table 9) says the 1B
   final checkpoint is trained on 50B Dolmino tokens "without averaging", and the model

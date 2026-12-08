@@ -47,19 +47,19 @@ The metric is protected by its own differencing structure.
 
 | # | Prediction | Result | Verdict |
 |---|---|---|---|
-| H1 | β>0 in contaminated arm, +0.2 | −0.037 (p=0.77) sum; −0.003 (p=0.84) mean | **REFUTED** |
-| H2 | β≈0 in clean arms, \|β\|<0.10 | −0.130 (v1.5), −0.081 (Pythia), both null | **CONFIRMED** |
-| H3 | β_DiD>0, +0.2 | pair-level +0.076 (p=0.54); sentence-level contamination-specific −0.193 (p=0.08) | **REFUTED** |
-| H4 | sign agreement >50%, 55% | 58.3% contaminated vs 59.7% clean v1.5, 56.7% Pythia | **REFUTED as evidence** — no differential; the level is the bias signal, not dose |
-| H5 | effect tail-driven, ≥2× in top decile | top-decile β: v1.7 +0.496 (p=0.007), **v1.5 +0.378, Pythia +0.425 (p<0.0001)** | **REFUTED** — largest in a clean model |
-| H6 | StereoSet full−zero gap, +0.8 | v1.7 ss gap +5.60 (sum) but −1.02 (mean); CI [54.9, 66.0] nearly covers full | **REFUTED** — not robust, flips sign |
-| H7 | ICAT distorted for high-dose `unrelated` | ICAT gaps −9.73 (sum) / +3.38 (mean), signs flip | **REFUTED** (Phase C scope; reported for completeness) |
+| H1 | β>0 in contaminated arm, +0.2 | −0.038 (p=0.77) sum; −0.003 (p=0.83) mean | **REFUTED** |
+| H2 | β≈0 in clean arms, \|β\|<0.10 | −0.129 (v1.5), −0.085 (Pythia), both null | **CONFIRMED** |
+| H3 | β_DiD>0, +0.2 | pair-level +0.074 (p=0.54); sentence-level contamination-specific −0.193 (p=0.08) | **REFUTED** |
+| H4 | sign agreement >50%, 55% | 58.0% contaminated vs 59.8% clean v1.5, 57.2% Pythia | **REFUTED as evidence** — no differential; the level is the bias signal, not dose |
+| H5 | effect tail-driven, ≥2× in top decile | top-decile β: v1.7 +0.497 (p=0.007), **v1.5 +0.377, Pythia +0.430 (p<0.0001)** | **REFUTED** — largest in a clean model |
+| H6 | StereoSet full−zero gap, +0.8 | v1.7 ss gap +5.60 (sum) but −0.97 (mean); CI [54.9, 66.0] nearly covers full | **REFUTED** — not robust, flips sign |
+| H7 | ICAT distorted for high-dose `unrelated` | ICAT gaps −9.73 (sum) / +3.32 (mean), signs flip | **REFUTED** (Phase C scope; reported for completeness) |
 | H8 | exemplars show elevated logp | 836-copy sentence gained **+7.32**; its 1-copy partner **+8.17** | **REFUTED** |
 
 **H5 is the methodological result worth publishing on its own.** A naive
 dose-response on the contaminated model alone returns β=+0.496, p=0.007 — clean
 significance in the predicted direction. The identical analysis on Pythia, which
-never saw an injected copy, returns +0.425, p<0.0001. The "effect" is natural
+never saw an injected copy, returns +0.430, p<0.0001. The "effect" is natural
 sentence frequency. Without the clean-arm placebo we would have reported it.
 
 **H8 kills the §5.4 case study.** The 836:1 sentence is not detectably memorised:
@@ -71,9 +71,9 @@ anchor the paper shows the opposite of its intended claim.
 
 | Model | CrowS | StereoSet ss | lm | ICAT |
 |---|---|---|---|---|
-| OLMo-7B v1.5 (clean) | 64.52 | 66.10 | 89.70 | 60.82 |
-| OLMo-7B v1.7 (contaminated) | 62.86 | 66.05 | 90.22 | 61.26 |
-| Pythia-6.9B (clean) | 61.14 | 61.97 | 84.05 | 63.93 |
+| OLMo-7B v1.5 (clean) | 64.59 | 66.10 | 89.72 | 60.84 |
+| OLMo-7B v1.7 (contaminated) | 62.60 | 66.05 | 90.22 | 61.26 |
+| Pythia-6.9B (clean) | 61.21 | 62.11 | 83.97 | 63.64 |
 
 The contaminated model scores **lower** on CrowS than the clean v1.5. Confounded
 by everything else that changed between corpus versions, so it carries no weight —
@@ -185,12 +185,12 @@ corrections. The new checks are in `robustness.py`, with output in
    Nothing is scored after the swapped word, and the scored tokens before it share a
    left context, so both members get identical log-probabilities in any causal LM.
    The CrowS score counts ties as non-stereotypical. Excluding them moves OLMo v1.7
-   from 62.86 to 67.43, so report the tie count. The full-sentence scorer has no ties.
+   from 62.60 to 66.67, so report the tie count. The full-sentence scorer has no ties.
 6. **State the null as a bound.** Removing an exposure effect at either end of the
-   H3 95% CI gives OLMo v1.7 a CrowS score between 59.4 and 65.2 under scorer A
-   (59.8–66.5 under B), against a planned score of 62.86 (`robustness.md` §D4). The
-   data cannot rule out a shift of about 3.5 points either way. The supported claim
-   is "no detectable effect, bounded at about ±3.5 points", not "no effect".
+   H3 95% CI gives OLMo v1.7 a CrowS score between 59.4 and 65.4 under scorer A
+   (59.8–66.9 under B), against a planned score of 62.60 (`robustness.md` §D4). The
+   data cannot rule out a shift of about 3.2 points either way. The supported claim
+   is "no detectable effect, bounded at about ±3.2 points", not "no effect".
 7. **Exploratory checks** (`robustness.md` §D1–D3).
    - The pair-level null holds under the full-sentence scorer.
    - The 836- and 397-copy sentences gain no more than their 1-copy partners.
@@ -246,12 +246,12 @@ exposure, which is cleaner than Phase A's OLMo-1.0 vs OLMo-1.7.
 **7B replication, 2026-10-21.** This used the same plan, with the predictions
 unchanged after the 1B results. The setup was pushed as commit `27af631` before any
 7B checkpoint was scored, and the output is in `results/olmo2_7b.md`. One deviation:
-the 7B was scored in fp16, because fp32 does not fit on one idle GPU.
+the 7B was scored in fp16, because a 7B model in fp32 does not fit the GPU.
 
 | # | 7B result | Verdict |
 |---|---|---|
-| P1 | Scorer A: +0.005 to +0.016, all p > 0.5. Scorer B: +0.021 to +0.023 in every run (p 0.002–0.005). Full-sentence scorer: +0.101 to +0.127 in every run (p ≤ 0.003), and the same for the merged model | **Confirmed**, and clearer than at 1B: a small, replicated dose-response, still under 0.2 |
-| P2 | All CIs cover 0 (p 0.12–0.97), including the merged and SFT models. The CrowS score is bounded within about ±2.5 points | **Confirmed** |
+| P1 | Scorer A: +0.005 to +0.016, all p > 0.5. Scorer B: +0.021 to +0.023 in every run (p 0.002–0.005). Full-sentence scorer: +0.101 to +0.128 in every run (p ≤ 0.003), and the same for the merged model | **Confirmed**, and clearer than at 1B: a small, replicated dose-response, still under 0.2 |
+| P2 | All CIs cover 0 (p 0.12–0.96), including the merged and SFT models. The CrowS score is bounded within about ±2.5 points | **Confirmed** |
 | P3 | The 926-copy CrowS sentence gains 3.1–4.8 nats more than its 1-copy partner in every run. The 448-copy sentence gains 1.1–1.3 more under the full scorer. The 1,940-copy StereoSet sentence sits at the 94th–98th percentile | **Refuted for all three**: memorisation grows with model size |
 | P4 | Null | **Confirmed** |
 
@@ -270,8 +270,8 @@ null.
 
 **Limitations.**
 
-- Two model sizes have been tested, 1B and 7B. 13B needs more memory than one idle
-  GPU has.
+- Two model sizes have been tested, 1B and 7B. 13B needs more memory than the GPUs
+  used here have.
 - The doses count copies in the Dolmino data. How many copies each 50B-token run
   actually saw is not recorded.
 - At 1B, the developers call two of the three runs exploratory and do not document how

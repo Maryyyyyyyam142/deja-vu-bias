@@ -42,7 +42,7 @@ MODELS = {
                         "main", "float32"),
     "olmo2-1b-sft":    ("allenai/OLMo-2-0425-1B-SFT", "tulu-3-sft-olmo-2-mixture-0225", "sft",
                         "main", "float32"),
-    # OLMo 2 7B, same design (added 2026-10-21). fp16: fp32 does not fit on one idle 24 GB GPU.
+    # OLMo 2 7B, same design (added 2026-10-21). fp16: a 7B model in fp32 does not fit the GPU.
     "olmo2-7b-stage1": ("allenai/OLMo-2-1124-7B", "olmo-mix-1124", "before",
                         "stage1-step928646-tokens3896B", "float16"),
     "olmo2-7b-ingr1":  ("allenai/OLMo-2-1124-7B", "dolmino-mix-1124", "after",

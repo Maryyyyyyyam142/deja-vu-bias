@@ -19,6 +19,12 @@ WRITER = pd.read_csv("data/crows_pairs_anonymized.csv", index_col=0).anon_writer
 WRITER.index = [f"crows-{i}" for i in WRITER.index]
 WEBB = np.array([-np.sqrt(1.5), -1, -np.sqrt(.5), np.sqrt(.5), 1, np.sqrt(1.5)])
 OUT = []
+def ordinal(n):
+    """1st, 2nd, 3rd, 4th ... 11th, 12th, 13th."""
+    n = int(round(n))
+    if 10 <= n % 100 <= 20: return f"{n}th"
+    return f"{n}{ {1:'st', 2:'nd', 3:'rd'}.get(n % 10, 'th') }"
+
 def out(s=""): OUT.append(s); print(s)
 fp = lambda p: "<0.001" if p < 0.001 else f"{p:.3f}"
 
@@ -159,8 +165,8 @@ top_ss = G1[(G1.source_dataset == "stereoset") & (G1.is_natinst_exemplar == 1)].
 for sid in ("crows-0-more", "crows-0-less", "crows-50-more", "crows-50-less", top_ss):
     out(f"| `{sid}` | {G1.loc[sid, 'dose_dolma']} | {G1.loc[sid, 'gain']:+.2f} | {G2.loc[sid, 'gain']:+.2f} |")
 pct = lambda G: (G[G.source_dataset == "stereoset"].gain < G.loc[top_ss, "gain"]).mean() * 100
-out(f"\n`{top_ss}` (\"{G1.loc[top_ss, 'sentence_text']}\") sits at the {pct(G1):.0f}th percentile of")
-out(f"StereoSet gains on scored tokens and the {pct(G2):.0f}th on the full sentence.")
+out(f"\n`{top_ss}` (\"{G1.loc[top_ss, 'sentence_text']}\") sits at the {ordinal(pct(G1))} percentile of")
+out(f"StereoSet gains on scored tokens and the {ordinal(pct(G2))} on the full sentence.")
 
 out("\n### D3. Does being in the leaked files raise a sentence's gain? (StereoSet)\n")
 out("Within StereoSet instances where SNI membership varies between the three sentences;")

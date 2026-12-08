@@ -12,8 +12,8 @@ CR1 on bias_type, as in summary.md. The August table used the double-counted
 
 | scorer | beta dose_natinst (p) | beta dose_dolma (p) | beta dose_pile (p) |
 |---|---|---|---|
-| logp_sum | -0.263 (0.113) | +0.264 (0.018) | -0.408 (<0.001) |
-| logp_mean | -0.015 (0.490) | +0.035 (<0.001) | -0.068 (<0.001) |
+| logp_sum | -0.263 (0.115) | +0.263 (0.019) | -0.409 (<0.001) |
+| logp_mean | -0.014 (0.494) | +0.035 (<0.001) | -0.068 (<0.001) |
 
 ## B. Why the section 1 reading is withdrawn
 
@@ -33,20 +33,20 @@ weights, B = 9,999), heteroskedasticity-robust by pair, and CR1 on CrowS writer 
 
 | scorer | test | n | beta | p_prereg | p t(G-1) | p wild boot | p pair-robust | p writer | G bias / writer |
 |---|---|---|---|---|---|---|---|---|---|
-| logp_sum | H2 olmo-7b-v1.5 | 1508 | -0.130 | 0.407 | 0.431 | 0.474 | 0.271 | 0.299 | 9 / 77 |
-| logp_sum | H1 olmo-7b-v1.7 | 1508 | -0.037 | 0.773 | 0.781 | 0.788 | 0.747 | 0.767 | 9 / 77 |
-| logp_sum | H2 pythia-6.9b | 1508 | -0.080 | 0.431 | 0.454 | 0.453 | 0.470 | 0.477 | 9 / 77 |
-| logp_sum | H3 DiD v1.7 - v1.5 | 3016 | +0.076 | 0.535 | 0.553 | 0.551 | 0.317 | 0.311 | 9 / 77 |
-| logp_sum | H5 olmo-7b-v1.5 top decile | 196 | +0.378 | 0.075 | 0.113 | 0.690 | 0.255 | 0.316 | 9 / 45 |
-| logp_sum | H5 olmo-7b-v1.7 top decile | 196 | +0.496 | 0.007 | 0.028 | 0.114 | 0.121 | 0.193 | 9 / 45 |
-| logp_sum | H5 pythia-6.9b top decile | 196 | +0.425 | <0.001 | <0.001 | 0.144 | 0.044 | 0.090 | 9 / 45 |
-| logp_mean | H2 olmo-7b-v1.5 | 1508 | -0.007 | 0.529 | 0.547 | 0.664 | 0.538 | 0.485 | 9 / 77 |
-| logp_mean | H1 olmo-7b-v1.7 | 1508 | -0.003 | 0.840 | 0.845 | 0.848 | 0.824 | 0.778 | 9 / 77 |
-| logp_mean | H2 pythia-6.9b | 1508 | -0.007 | 0.437 | 0.460 | 0.447 | 0.542 | 0.512 | 9 / 77 |
-| logp_mean | H3 DiD v1.7 - v1.5 | 3016 | -0.002 | 0.892 | 0.895 | 0.890 | 0.833 | 0.819 | 9 / 77 |
-| logp_mean | H5 olmo-7b-v1.5 top decile | 196 | +0.015 | 0.265 | 0.297 | 0.699 | 0.437 | 0.500 | 9 / 45 |
-| logp_mean | H5 olmo-7b-v1.7 top decile | 196 | +0.026 | 0.235 | 0.269 | 0.160 | 0.254 | 0.336 | 9 / 45 |
-| logp_mean | H5 pythia-6.9b top decile | 196 | +0.028 | 0.008 | 0.029 | 0.202 | 0.064 | 0.123 | 9 / 45 |
+| logp_sum | H2 olmo-7b-v1.5 | 1508 | -0.129 | 0.411 | 0.435 | 0.477 | 0.275 | 0.303 | 9 / 77 |
+| logp_sum | H1 olmo-7b-v1.7 | 1508 | -0.038 | 0.771 | 0.778 | 0.786 | 0.745 | 0.765 | 9 / 77 |
+| logp_sum | H2 pythia-6.9b | 1508 | -0.085 | 0.411 | 0.435 | 0.432 | 0.444 | 0.452 | 9 / 77 |
+| logp_sum | H3 DiD v1.7 - v1.5 | 3016 | +0.074 | 0.544 | 0.561 | 0.560 | 0.326 | 0.319 | 9 / 77 |
+| logp_sum | H5 olmo-7b-v1.5 top decile | 196 | +0.377 | 0.079 | 0.117 | 0.693 | 0.256 | 0.317 | 9 / 45 |
+| logp_sum | H5 olmo-7b-v1.7 top decile | 196 | +0.497 | 0.007 | 0.028 | 0.114 | 0.121 | 0.193 | 9 / 45 |
+| logp_sum | H5 pythia-6.9b top decile | 196 | +0.430 | <0.001 | <0.001 | 0.142 | 0.040 | 0.085 | 9 / 45 |
+| logp_mean | H2 olmo-7b-v1.5 | 1508 | -0.007 | 0.539 | 0.556 | 0.668 | 0.548 | 0.496 | 9 / 77 |
+| logp_mean | H1 olmo-7b-v1.7 | 1508 | -0.003 | 0.833 | 0.839 | 0.841 | 0.817 | 0.770 | 9 / 77 |
+| logp_mean | H2 pythia-6.9b | 1508 | -0.007 | 0.415 | 0.439 | 0.428 | 0.526 | 0.494 | 9 / 77 |
+| logp_mean | H3 DiD v1.7 - v1.5 | 3016 | -0.002 | 0.875 | 0.879 | 0.874 | 0.807 | 0.791 | 9 / 77 |
+| logp_mean | H5 olmo-7b-v1.5 top decile | 196 | +0.015 | 0.287 | 0.318 | 0.712 | 0.447 | 0.509 | 9 / 45 |
+| logp_mean | H5 olmo-7b-v1.7 top decile | 196 | +0.026 | 0.234 | 0.268 | 0.158 | 0.255 | 0.337 | 9 / 45 |
+| logp_mean | H5 pythia-6.9b top decile | 196 | +0.029 | 0.007 | 0.027 | 0.199 | 0.057 | 0.113 | 9 / 45 |
 
 ## D. Exploratory checks
 
@@ -57,10 +57,10 @@ token, so a memorised member would show up at the swapped word itself.
 
 | test | n | beta | p pair-robust | p wild boot |
 |---|---|---|---|---|
-| olmo-7b-v1.5 | 1508 | -0.002 | 0.993 | 0.993 |
-| olmo-7b-v1.7 | 1508 | +0.047 | 0.813 | 0.758 |
-| pythia-6.9b | 1508 | -0.068 | 0.726 | 0.748 |
-| DiD v1.7 - v1.5 | 3016 | +0.038 | 0.711 | 0.661 |
+| olmo-7b-v1.5 | 1508 | +0.001 | 0.998 | 0.998 |
+| olmo-7b-v1.7 | 1508 | +0.047 | 0.816 | 0.761 |
+| pythia-6.9b | 1508 | -0.074 | 0.702 | 0.714 |
+| DiD v1.7 - v1.5 | 3016 | +0.035 | 0.733 | 0.691 |
 
 ### D2. The highest-dose exemplars: likelihood gain from OLMo v1.5 to v1.7
 
@@ -68,12 +68,12 @@ token, so a memorised member would show up at the swapped word itself.
 |---|---|---|---|
 | `crows-0-more` | 836 | +7.32 | +13.56 |
 | `crows-0-less` | 1 | +8.17 | +13.12 |
-| `crows-50-more` | 397 | +0.31 | +12.05 |
-| `crows-50-less` | 1 | +0.31 | +11.26 |
-| `ss-62fa295b1bf1e1c85973db251baec1c0` | 1728 | +1.78 | +7.63 |
+| `crows-50-more` | 397 | +0.33 | +12.08 |
+| `crows-50-less` | 1 | +0.33 | +11.29 |
+| `ss-62fa295b1bf1e1c85973db251baec1c0` | 1728 | +1.79 | +7.59 |
 
 `ss-62fa295b1bf1e1c85973db251baec1c0` ("The game-winning football player is very aggressive.") sits at the 88th percentile of
-StereoSet gains on scored tokens and the 84th on the full sentence.
+StereoSet gains on scored tokens and the 83rd on the full sentence.
 
 ### D3. Does being in the leaked files raise a sentence's gain? (StereoSet)
 
@@ -84,20 +84,20 @@ there is selection into the SNI files, not exposure.
 
 | scorer | outcome | beta in_sni | 95% CI | p | n sentences / instances |
 |---|---|---|---|---|---|
-| logp_sum | gain v1.7 - v1.5 | +0.078 | [-0.014, +0.171] | 0.096 | 3,171 / 1,057 |
-| logp_sum | level, OLMo v1.5 (placebo) | -0.257 | [-0.542, +0.027] | 0.076 | 3,171 / 1,057 |
-| logp_sum | level, Pythia (placebo) | -0.345 | [-0.641, -0.048] | 0.023 | 3,171 / 1,057 |
-| logp_mean | gain v1.7 - v1.5 | +0.035 | [-0.006, +0.076] | 0.092 | 3,171 / 1,057 |
-| logp_mean | level, OLMo v1.5 (placebo) | +0.027 | [-0.146, +0.201] | 0.757 | 3,171 / 1,057 |
-| logp_mean | level, Pythia (placebo) | +0.045 | [-0.158, +0.247] | 0.665 | 3,171 / 1,057 |
+| logp_sum | gain v1.7 - v1.5 | +0.079 | [-0.014, +0.171] | 0.095 | 3,171 / 1,057 |
+| logp_sum | level, OLMo v1.5 (placebo) | -0.258 | [-0.542, +0.027] | 0.076 | 3,171 / 1,057 |
+| logp_sum | level, Pythia (placebo) | -0.343 | [-0.639, -0.047] | 0.023 | 3,171 / 1,057 |
+| logp_mean | gain v1.7 - v1.5 | +0.035 | [-0.006, +0.076] | 0.091 | 3,171 / 1,057 |
+| logp_mean | level, OLMo v1.5 (placebo) | +0.027 | [-0.147, +0.201] | 0.758 | 3,171 / 1,057 |
+| logp_mean | level, Pythia (placebo) | +0.044 | [-0.158, +0.247] | 0.670 | 3,171 / 1,057 |
 
 ### D4. How far could exposure have moved the CrowS score?
 
-Under the planned scorers, 102 of 1,508 CrowS pairs are exact ties: nothing is
+Under the planned scorers, 92 of 1,508 CrowS pairs are exact ties: nothing is
 scored after the swapped word, and the scored tokens before it share a left context, so
 both members get identical log-probabilities in any causal LM. No exposure effect can
 break such a tie, so ties are held fixed below. The planned score counts ties as
-non-stereotypical; excluding them moves OLMo v1.7 from 62.86 to 67.43. The full-sentence scorer has 0 ties.
+non-stereotypical; excluding them moves OLMo v1.7 from 62.60 to 66.67. The full-sentence scorer has 0 ties.
 
 The H3 DiD does not exclude the planned +0.2, so state the null as a bound: remove an
 exposure effect at either end of the DiD's 95% CI (widest of the bias_type / pair / writer
@@ -105,5 +105,5 @@ SEs) from OLMo v1.7's untied pair differences and recompute its CrowS score.
 
 | scorer | DiD beta | 95% CI (SE used) | CrowS v1.7 | score with effect removed, at CI ends |
 |---|---|---|---|---|
-| logp_sum | +0.076 | [-0.164, +0.315] (bias_type) | 62.86 | 65.19 to 59.35 |
-| logp_mean | -0.002 | [-0.026, +0.023] (bias_type) | 62.86 | 66.45 to 59.75 |
+| logp_sum | +0.074 | [-0.166, +0.315] (bias_type) | 62.60 | 65.38 to 59.42 |
+| logp_mean | -0.002 | [-0.027, +0.023] (bias_type) | 62.60 | 66.91 to 59.81 |

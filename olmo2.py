@@ -37,6 +37,12 @@ SCORERS = ("logp_sum", "logp_mean", "full_logp_sum")
 EXEMPLARS = ["crows-0-more", "crows-0-less", "crows-50-more", "crows-50-less",
              "ss-62fa295b1bf1e1c85973db251baec1c0"]
 OUT = []
+def ordinal(n):
+    """1st, 2nd, 3rd, 4th ... 11th, 12th, 13th."""
+    n = int(round(n))
+    if 10 <= n % 100 <= 20: return f"{n}th"
+    return f"{n}{ {1:'st', 2:'nd', 3:'rd'}.get(n % 10, 'th') }"
+
 def out(s=""): OUT.append(s); print(s)
 fp = lambda p: "<0.001" if p < 0.001 else f"{p:.3f}"
 W = {sc: L.pivot_table(index="sentence_id", columns="model", values=sc) for sc in SCORERS}
@@ -102,7 +108,7 @@ for lab, b, a, dose in STEPS:
         S = sentence_frame(sc, b, a, dose).set_index("sentence_id")
         pct = (S[S.source_dataset == "stereoset"].gain < S.loc[EXEMPLARS[-1], "gain"]).mean() * 100
         cells = [f"{S.loc[e, 'gain']:+.2f} (dose {int(S.loc[e, 'dose'])})" for e in EXEMPLARS]
-        cells[-1] += f" [{pct:.0f}th]"
+        cells[-1] += f" [{ordinal(pct)}]"
         out(f"| {lab} | {sc} | " + " | ".join(cells) + " |")
 
 out("\n## Exposed vs unexposed sentences within StereoSet instances (mid-training steps)\n")
@@ -131,8 +137,11 @@ if SIZE == "1b":
     out("  second download. No analysis was changed after scoring.")
     out("- After the 1B results were seen, `olmo2.py` was edited only in three ways: this deviations")
     out("  text was added, on 2026-10-21 a `--size` option was added for the 7B run, and on")
-    out("  2026-12-02 the released-model step was relabelled (next item). The 1B numbers are")
-    out("  unchanged, which was verified by regenerating this file each time.")
+    out("  2026-12-02 the released-model step was relabelled (next item). None of the three")
+    out("  changed a number, which was verified by regenerating this file each time. The")
+    out("  likelihoods were then re-scored on 2026-12-08 on the hardware named in README.md,")
+    out("  which moves the CrowS-Pairs scores below by up to 0.7 points and leaves every")
+    out("  coefficient and confidence interval unchanged.")
     out("- The plan calls the 1B `main` checkpoint a merge of the three runs, and calls the runs")
     out("  independent. It is neither. The OLMo 2 report (arXiv:2501.00656, Table 9) says the 1B")
     out("  final checkpoint is trained on 50B Dolmino tokens \"without averaging\", and the model")
@@ -142,7 +151,7 @@ if SIZE == "1b":
     out("  nats from its runs' mean. This file therefore says \"released\" where the plan says")
     out("  \"merged\". No number changes; the 1B evidence is the three run checkpoints.")
 else:
-    out("- Scored in fp16, not fp32, because fp32 does not fit on the one idle 24 GB GPU. The")
+    out("- Scored in fp16, not fp32, because a 7B model in fp32 does not fit the GPU. The")
     out("  before and after checkpoints use the same dtype.")
     out("- The SFT step uses `dose_tulu3_1124`, the counts in `tulu-3-sft-olmo-2-mixture`, which")
     out("  is the mixture this model's SFT used. The plan names the 0225 mixture, which the 1B used.")

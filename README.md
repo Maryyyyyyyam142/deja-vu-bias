@@ -105,12 +105,19 @@ every later correction and deviation. The post-hoc checks are in
 | `categories.py` | Copies by bias category, with and without the in-context examples (`results/categories.md`) |
 | `other_benchmarks.py`, `other_benchmarks.sh` | The other bias datasets in Super-NaturalInstructions (StereoSet's intersentence items, WinoBias, WinoMT, EEC, GAP, RtGender, MD-Gender), counted in Dolma v1.7, the Pile and OLMo 2's mid-training FLAN files (`results/other_benchmarks.md`, `data/other_doses.csv`) |
 | `figures.py` | Figures in `figures/` |
+| `reproduce.ipynb` | Reproduces everything in a free Colab or Kaggle session (see Reproducing) |
 | `archive/` | Hashes and original timestamps of every file as of the August analysis |
 
 ## Reproducing
 
-Python 3 with numpy, pandas, statsmodels, scipy and matplotlib reproduces every
-analysis from the committed CSVs:
+`reproduce.ipynb` runs the whole chain in a free Colab or Kaggle session, cheapest
+checks first: the reported statistics from the committed CSVs, the contamination
+counts re-queried against the live infini-gram API, one checkpoint re-scored on a
+single GPU, and finally all fifteen re-scored from scratch. Each part is independent;
+stop wherever you like.
+
+To do it locally instead, Python 3 with numpy, pandas, statsmodels, scipy and
+matplotlib reproduces every analysis from the committed CSVs:
 
 ```bash
 python3 analysis.py      # planned analyses
@@ -123,10 +130,13 @@ python3 figures.py
 and spends about an hour on the rate-limited infini-gram API. It needs a Python with
 pyahocorasick, passed as `PY`.
 
-Re-scoring the models (`scorer.py`) needs torch, transformers and a GPU with at
-least 24 GB of memory; the 7B checkpoints are scored in fp16 for this reason.
-Scoring all fifteen checkpoints takes about eleven minutes of GPU time. A Google
-Colab L4 or A100 instance is sufficient, as is any comparable card.
+Re-scoring the models (`scorer.py`) needs torch, transformers and either one GPU
+with at least 24 GB of memory or two smaller cards; the 7B checkpoints are scored
+in fp16 for this reason. The likelihoods in `results/` were produced by
+`reproduce.ipynb` (Part 5) on the two 16 GB T4 GPUs of a free Kaggle session, which
+took about seventy minutes for all fifteen checkpoints including downloads.
+`scorer.py` pins the model to `cuda:0`; splitting a 7B checkpoint across two cards
+needs `device_map="auto"`. A single Colab T4 does not fit the 7B checkpoints.
 
 Re-running `probe.py` needs `data/sofa.csv`, the SoFa control probes from
 [copenlu/sofa](https://huggingface.co/datasets/copenlu/sofa). That file is not
